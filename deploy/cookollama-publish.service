@@ -1,0 +1,9 @@
+[Unit]
+Description=Register KOllama tunnel URL with the Cloudflare Worker front door and self-heal the tunnel
+After=network-online.target cookollama-tunnel.service
+[Service]
+ExecStart=/home/actsoonr/soonKOll/deploy/publish_tunnel.sh
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=default.target
